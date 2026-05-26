@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishShield // Premium AI Phishing Intelligence Suite</title>
+    <meta name="description" content="State-of-the-art AI-powered phishing and scam detection interface. Scan URLs, analyze email headers and content, run sandbox emulations, trace redirects, and query DNS logs.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-indigo">
+    <!-- Fullscreen dynamic canvas particle bg -->
+    <canvas id="cyber-bg"></canvas>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div>
+                    <h1 class="logo-text">PhishShield</h1>
+                    <span class="logo-tag">SECURE INTELLIGENCE</span>
+                </div>
+            </div>
+
+            <!-- Gamified XP Profile Badge -->
+            <div class="sidebar-profile">
+                <div class="profile-header-info">
+                    <div class="profile-avatar" id="profile-avatar">U</div>
+                    <div>
+                        <div class="profile-meta-title">Agent User</div>
+                        <div class="profile-level-badge" id="profile-level-text">Sentinel Lvl. 1</div>
+                    </div>
+                </div>
+                <div class="profile-xp-bar">
+                    <div class="profile-xp-fill" id="profile-xp-fill"></div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-target="dashboard-panel">
+                        <a class="nav-link" id="nav-btn-dashboard">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="url-panel">
+                        <a class="nav-link" id="nav-btn-url">
+                            <i class="fa-solid fa-link"></i>
+                            <span>URL Scanner</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="redirect-panel">
+                        <a class="nav-link" id="nav-btn-redirect">
+                            <i class="fa-solid fa-route"></i>
+                            <span>Redirect Tracer</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="email-panel">
+                        <a class="nav-link" id="nav-btn-email">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Email Content</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="header-panel">
+                        <a class="nav-link" id="nav-btn-header">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Header Analyzer</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="dns-panel">
+                        <a class="nav-link" id="nav-btn-dns">
+                            <i class="fa-solid fa-server"></i>
+                            <span>DNS/SSL Audits</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="sandbox-panel">
+                        <a class="nav-link" id="nav-btn-sandbox">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>Sandbox Simulator</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="quiz-panel">
+                        <a class="nav-link" id="nav-btn-quiz">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Security Training</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="map-panel">
+                        <a class="nav-link" id="nav-btn-map">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>Threat Map</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <!-- Theme Swapper -->
+                <div class="theme-selector-panel">
+                    <span class="theme-selector-title">System Theme</span>
+                    <div class="theme-buttons">
+                        <span class="theme-btn t-indigo active" data-theme="indigo" title="Indigo Protocol"></span>
+                        <span class="theme-btn t-amber" data-theme="amber" title="Tactical Amber"></span>
+                        <span class="theme-btn t-matrix" data-theme="matrix" title="Matrix Breach"></span>
+                    </div>
+                </div>
+                
+                <div class="system-status">
+                    <div class="status-indicator"></div>
+                    <span>AI Engine Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- PANEL: DASHBOARD -->
+            <section id="dashboard-panel" class="content-panel active">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Operations Command</h2>
+                        <p class="panel-desc">Real-time heuristics monitoring and rapid threat intelligence check.</p>
+                    </div>
+                    <div class="panel-meta">SECURE_SHELL_v4.0</div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-info">
+                            <h3 id="stat-total-scans">0</h3>
+                            <p>Scans Audited</p>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    </div>
+                    <div class="glass-card stat-card red">
+                        <div class="stat-info">
+                            <h3 id="stat-detected-threats">0</h3>
+                            <p>Threats Flagged</p>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="glass-card stat-card emerald">
+                        <div class="stat-info">
+                            <h3 id="stat-safety-index">100%</h3>
+                            <p>Safety Quotient</p>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Split Section -->
+                <div class="grid-2">
+                    <!-- Quick Scan Area -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-bolt-lightning"></i> Quick Domain Audit</h3>
+                        <div class="quick-scan-widget">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;">
+                                Enter any target host name to execute threat heuristics.
+                            </p>
+                            <div class="search-bar">
+                                <input type="text" id="quick-url-input" class="search-input" placeholder="e.g. secure-billing-netflix.top" value="">
+                                <button id="quick-scan-btn" class="btn-primary">
+                                    <i class="fa-solid fa-gauge-high"></i> Inspect
+                                </button>
+                            </div>
+                            
+                            <!-- Small Progress Output -->
+                            <div id="quick-scan-progress" class="analysis-progress-container">
+                                <div class="progress-steps" id="quick-steps-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan History Log -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Threat Log Telemetry</h3>
+                        <ul class="history-list" id="dashboard-history-list">
+                            <li class="history-item" style="color: var(--text-muted); justify-content: center; border-style: dashed;">
+                                No recent audits logged. Execute a scan to begin.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- INTERACTIVE SHELL TERMINAL CONSOLE -->
+                    <div class="glass-card" style="grid-column: span 2;">
+                        <h3 class="card-title"><i class="fa-solid fa-terminal"></i> Command Line Intelligence Shell</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            Direct terminal command parser to query domain checks and print diagnostic state vectors.
+                        </p>
+                        <div class="terminal-window" id="dashboard-terminal">
+                            <div class="terminal-header">
+                                <span class="terminal-header-title">PHISH-SHELL // SECURE INTERNAL CONSOLE v4.2.1</span>
+                                <div class="browser-dots">
+                                    <span class="browser-dot red" style="width: 8px; height: 8px;"></span>
+                                    <span class="browser-dot yellow" style="width: 8px; height: 8px;"></span>
+                                    <span class="browser-dot green" style="width: 8px; height: 8px;"></span>
+                                </div>
+                            </div>
+                            <div class="terminal-body" id="terminal-output-container">
+                                <div class="terminal-log-row system">PhishShield Secure Core OS boot check... [OK]</div>
+                                <div class="terminal-log-row system">Neural Syntactic Heuristics running... [OK]</div>
+                                <div class="terminal-log-row system">Type 'help' to audit console protocols.</div>
+                                
+                                <!-- Terminal Input line -->
+                                <div class="terminal-input-container">
+                                    <span class="terminal-prompt-prefix">phishshield></span>
+                                    <input type="text" id="terminal-prompt-input" class="terminal-prompt-input" autocomplete="off" spellcheck="false">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: URL SCANNER -->
+            <section id="url-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Deep URL Scanner</h2>
+                        <p class="panel-desc">Typosquatting directories, entropy metrics, and SSL hierarchy auditing.</p>
+                    </div>
+                    <div class="panel-meta">URL_SCANNER_v3.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Scan Control -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-circle-nodes"></i> Target Configuration</h3>
+                        <div class="quick-scan-widget" style="gap: 1.5rem;">
+                            <div>
+                                <label for="deep-url-input" style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Target Address (URL):</label>
+                                <input type="text" id="deep-url-input" class="search-input" style="width: 100%;" placeholder="https://secure-login.bank-check.com/update" value="">
+                            </div>
+                            
+                            <button id="deep-scan-btn" class="btn-primary" style="width: 100%; justify-content: center;">
+                                <i class="fa-solid fa-circle-notch"></i> Launch Scanner
+                            </button>
+                            
+                            <!-- Scan Steps -->
+                            <div id="deep-scan-progress" class="analysis-progress-container">
+                                <div class="progress-steps" id="deep-steps-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan Results -->
+                    <div class="glass-card" id="url-results-card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 420px;">
+                        <h3 class="card-title"><i class="fa-solid fa-receipt"></i> Diagnostic Report</h3>
+                        
+                        <!-- Placeholder State -->
+                        <div id="url-placeholder" style="text-align: center; color: var(--text-muted); margin: auto;">
+                            <i class="fa-solid fa-network-wired" style="font-size: 3.5rem; margin-bottom: 1.25rem; color: rgba(255,255,255,0.03);"></i>
+                            <p>Specify a target URL to perform safety metrics checks...</p>
+                        </div>
+                        
+                        <!-- Diagnostic Result Output -->
+                        <div id="url-results-container" style="display: none; flex-direction: column; gap: 1.5rem; height: 100%;">
+                            <div class="grid-2" style="align-items: center; gap: 2rem;">
+                                <!-- SVG HUD Gauge -->
+                                <div class="result-gauge-box">
+                                    <div class="svg-gauge-hud-container">
+                                        <svg width="170" height="170" viewBox="0 0 170 170">
+                                            <circle cx="85" cy="85" r="78" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+                                            <circle cx="85" cy="85" r="78" fill="none" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="6 20" class="hud-ring-outer" opacity="0.3"/>
+                                            <circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="8"/>
+                                            <circle id="url-svg-progress" cx="85" cy="85" r="68" fill="none" stroke="var(--color-safe)" stroke-width="8" stroke-dasharray="427" stroke-dashoffset="427" transform="rotate(-90 85 85)" class="hud-progress-meter"/>
+                                            <circle cx="85" cy="85" r="56" fill="none" stroke="var(--color-secondary)" stroke-width="1" stroke-dasharray="12 4" class="hud-ring-dash" opacity="0.2"/>
+                                        </svg>
+                                        <div class="hud-telemetry-text">
+                                            <span class="hud-score-val" id="url-score-val">0</span>
+                                            <span class="hud-score-label">Index</span>
+                                        </div>
+                                    </div>
+                                    <div class="threat-classification" id="url-class-badge">SAFE</div>
+                                </div>
+                                
+                                <div>
+                                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; font-family: var(--font-digital);">Security Verdict</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;" id="url-verdict-text">
+                                        The URL matches common secure patterns. No visual threats detected.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; font-family: var(--font-digital);">Flags Raised</h4>
+                                <ul class="flag-list" id="url-flags-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: REDIRECT TRACER -->
+            <section id="redirect-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Link Hop Redirect Tracer</h2>
+                        <p class="panel-desc">Traces hidden redirection sequences step-by-step to expose final malicious destinations.</p>
+                    </div>
+                    <div class="panel-meta">REDIRECT_TRACER_v1.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Input Tracer Card -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-route"></i> Trace Route Hops</h3>
+                        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+                            Redirect loops and link shorteners (like Bit.ly) are frequently used in SMS phishing to mask endpoints.
+                        </p>
+                        <div class="search-bar" style="margin-bottom:1.5rem;">
+                            <input type="text" id="redirect-input" class="search-input" placeholder="e.g. bit.ly/paypal-verify-alert" value="">
+                            <button id="redirect-trace-btn" class="btn-primary">Trace</button>
+                        </div>
+                        
+                        <div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem; text-transform:uppercase; font-weight:600;">Templates:</p>
+                            <div class="suggestions-tag-container">
+                                <span class="suggestion-tag" id="tag-redirect-phish">Spoofed Bit.ly Redirect</span>
+                                <span class="suggestion-tag" id="tag-redirect-safe">Legit TinyURL Redirect</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hop results -->
+                    <div class="glass-card" id="redirect-results-card" style="display:flex; flex-direction:column; justify-content:space-between; min-height:420px;">
+                        <h3 class="card-title"><i class="fa-solid fa-shield-halved"></i> Audited Redirect Traversal</h3>
+
+                        <!-- Placeholder -->
+                        <div id="redirect-placeholder" style="text-align:center; color:var(--text-muted); margin:auto;">
+                            <i class="fa-solid fa-route" style="font-size:3.5rem; margin-bottom:1.25rem; color:rgba(255,255,255,0.03);"></i>
+                            <p>Provide a URL endpoint to start route tracking...</p>
+                        </div>
+
+                        <!-- Hop Timeline results container -->
+                        <div id="redirect-results-container" style="display:none; flex-direction:column; gap:1.5rem;">
+                            <div class="redirect-hops-timeline" id="redirect-timeline-wrapper">
+                                <!-- Hop timelines go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: EMAIL CONTENT -->
+            <section id="email-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">AI Email Analyzer</h2>
+                        <p class="panel-desc">Natural language auditing for social engineering, billing traps, and credential triggers.</p>
+                    </div>
+                    <div class="panel-meta">EMAIL_SENTIMENT_v4.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Text Inputs -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-code"></i> Raw Email Copy</h3>
+                        <div class="email-input-container">
+                            <div class="textarea-wrapper">
+                                <textarea id="email-text-input" class="email-textarea" placeholder="Paste the email subject and/or body text here..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase;">Templates:</p>
+                                <div class="suggestions-tag-container">
+                                    <span class="suggestion-tag" id="tag-phish-bank">Phishing: Suspicious Bank Urgency</span>
+                                    <span class="suggestion-tag" id="tag-phish-hr">Phishing: Spoofed Salary Review</span>
+                                    <span class="suggestion-tag" id="tag-safe-meet">Safe: Team Sync invite</span>
+                                </div>
+                            </div>
+                            
+                            <button id="email-analyze-btn" class="btn-primary" style="justify-content: center;">
+                                <i class="fa-solid fa-brain"></i> Analyze Context
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Output -->
+                    <div class="glass-card" id="email-results-card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 420px;">
+                        <h3 class="card-title"><i class="fa-solid fa-diagram-project"></i> Behavioral Diagnostics</h3>
+                        
+                        <!-- Placeholder -->
+                        <div id="email-placeholder" style="text-align: center; color: var(--text-muted); margin: auto;">
+                            <i class="fa-solid fa-microchip" style="font-size: 3.5rem; margin-bottom: 1.25rem; color: rgba(255,255,255,0.03);"></i>
+                            <p>Submit copy to initialize language heuristics parsing...</p>
+                        </div>
+
+                        <!-- Results Content -->
+                        <div id="email-results-container" style="display: none; flex-direction: column; gap: 1.5rem; height: 100%;">
+                            <div class="grid-2" style="align-items: center; gap: 1.5rem;">
+                                <!-- SVG HUD Gauge -->
+                                <div class="result-gauge-box">
+                                    <div class="svg-gauge-hud-container">
+                                        <svg width="170" height="170" viewBox="0 0 170 170">
+                                            <circle cx="85" cy="85" r="78" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+                                            <circle cx="85" cy="85" r="78" fill="none" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="6 20" class="hud-ring-outer" opacity="0.3"/>
+                                            <circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="8"/>
+                                            <circle id="email-svg-progress" cx="85" cy="85" r="68" fill="none" stroke="var(--color-safe)" stroke-width="8" stroke-dasharray="427" stroke-dashoffset="427" transform="rotate(-90 85 85)" class="hud-progress-meter"/>
+                                            <circle cx="85" cy="85" r="56" fill="none" stroke="var(--color-secondary)" stroke-width="1" stroke-dasharray="12 4" class="hud-ring-dash" opacity="0.2"/>
+                                        </svg>
+                                        <div class="hud-telemetry-text">
+                                            <span class="hud-score-val" id="email-score-val">0</span>
+                                            <span class="hud-score-label">Risk %</span>
+                                        </div>
+                                    </div>
+                                    <div class="threat-classification" id="email-class-badge">CLEAN</div>
+                                </div>
+                                
+                                <div>
+                                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; font-family: var(--font-digital);">Heuristics Audit</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;" id="email-verdict-text">
+                                        No phishing heuristics matches found.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-digital);">Marked Telemetry Highlights</h4>
+                                <div class="analyzed-highlighted-text" id="email-highlighted-view"></div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-digital);">Risk Factors</h4>
+                                <ul class="flag-list" id="email-flags-list">
+                                    <!-- JS Generated -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: EMAIL HEADER ANALYZER -->
+            <section id="header-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Mail Header Analyzer</h2>
+                        <p class="panel-desc">Parses server-to-server metadata envelopes for SPF, DKIM, and DMARC alignments.</p>
+                    </div>
+                    <div class="panel-meta">HEADER_PARSER_v2.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Header Input Card -->
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-envelope"></i> SMTP Header Input</h3>
+                        <div class="email-input-container">
+                            <textarea id="header-text-input" class="email-textarea" style="min-height: 250px;" placeholder="Paste raw RFC 5322 header metadata here..."></textarea>
+                            
+                            <div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase;">Templates:</p>
+                                <div class="suggestions-tag-container">
+                                    <span class="suggestion-tag" id="tag-header-phish">Spoofed Netflix Header (SPF Fail)</span>
+                                    <span class="suggestion-tag" id="tag-header-safe">Legit Google Security Alert (Passed)</span>
+                                </div>
+                            </div>
+
+                            <button id="header-analyze-btn" class="btn-primary" style="justify-content: center;">
+                                <i class="fa-solid fa-code-compare"></i> Parse Headers
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Header Audit Outputs -->
+                    <div class="glass-card" id="header-results-card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 420px;">
+                        <h3 class="card-title"><i class="fa-solid fa-passport"></i> Authentication Report</h3>
+
+                        <!-- Placeholder -->
+                        <div id="header-placeholder" style="text-align: center; color: var(--text-muted); margin: auto;">
+                            <i class="fa-solid fa-server" style="font-size: 3.5rem; margin-bottom: 1.25rem; color: rgba(255,255,255,0.03);"></i>
+                            <p>Provide SMTP header packets to inspect transport nodes...</p>
+                        </div>
+
+                        <!-- Results Container -->
+                        <div id="header-results-container" style="display: none; flex-direction: column; gap: 1.5rem;">
+                            <!-- Top Auth Metrics -->
+                            <div class="header-analyzer-results">
+                                <div class="auth-check-card">
+                                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">SPF Policy</span>
+                                    <span class="auth-badge" id="header-spf-badge">NEUTRAL</span>
+                                </div>
+                                <div class="auth-check-card">
+                                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">DKIM Registry</span>
+                                    <span class="auth-badge" id="header-dkim-badge">NEUTRAL</span>
+                                </div>
+                                <div class="auth-check-card">
+                                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">DMARC Policy</span>
+                                    <span class="auth-badge" id="header-dmarc-badge">NEUTRAL</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-digital);">Sender Verification</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;" id="header-verdict-desc"></p>
+                            </div>
+
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-digital);">Audit Server Traversal Hops</h4>
+                                <div class="hops-table-wrapper">
+                                    <table class="hops-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Hop #</th>
+                                                <th>From Server</th>
+                                                <th>To Receiver</th>
+                                                <th>Auth Protocol</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="hops-table-body">
+                                            <!-- JS Populates Hops -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: DNS/SSL DIAGNOSTICS -->
+            <section id="dns-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">DNS & SSL Certificate Diagnostics</h2>
+                        <p class="panel-desc">Query domain records, nameservers, SPF configurations, and SSL cert signature handshakes.</p>
+                    </div>
+                    <div class="panel-meta">NS_DIAGNOSTICS_v1.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <h3 class="card-title"><i class="fa-solid fa-server"></i> Domain Query lookup</h3>
+                        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+                            Lookup nameserver registries and active certificate keys to verify authenticity.
+                        </p>
+                        <div class="search-bar" style="margin-bottom:1.5rem;">
+                            <input type="text" id="dns-domain-input" class="search-input" placeholder="e.g. pay-pal-verify.xyz" value="">
+                            <button id="dns-query-btn" class="btn-primary">Query Domain</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" id="dns-results-card" style="display:flex; flex-direction:column; justify-content:space-between; min-height:420px; grid-column: span 2;">
+                        <h3 class="card-title"><i class="fa-solid fa-list-check"></i> Resolved Records Telemetry</h3>
+
+                        <!-- Placeholder -->
+                        <div id="dns-placeholder" style="text-align:center; color:var(--text-muted); margin:auto;">
+                            <i class="fa-solid fa-server" style="font-size:3.5rem; margin-bottom:1.25rem; color:rgba(255,255,255,0.03);"></i>
+                            <p>Query a target domain to populate server records...</p>
+                        </div>
+
+                        <!-- DNS Query results container -->
+                        <div id="dns-results-container" style="display:none; flex-direction:column; gap:2rem;">
+                            <div>
+                                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem; font-family:var(--font-digital);">DNS Namespace Tree Records</h4>
+                                <div class="dns-record-grid" id="dns-record-grid">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem; font-family:var(--font-digital);">SSL/TLS Cryptographic Certificate</h4>
+                                <div class="dns-record-grid" id="ssl-record-grid">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: INTERACTIVE SANDBOX -->
+            <section id="sandbox-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Phishing Sandbox Simulator</h2>
+                        <p class="panel-desc">Inspect sophisticated visual counterfeits and form actions safely in an emulated workspace.</p>
+                    </div>
+                    <div class="panel-meta">SANDBOX_ENVIRONMENT_v2.0</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Browser Emulator Container -->
+                    <div class="sandbox-browser-window">
+                        <div class="browser-header-bar">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-nav-icons">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <i class="fa-solid fa-arrow-right"></i>
+                                <i class="fa-solid fa-arrow-rotate-right"></i>
+                            </div>
+                            <div class="browser-address-input" id="sandbox-url-bar">
+                                <i class="fa-solid fa-unlock"></i>
+                                <span id="sandbox-url-text">http://secure-paypal-login.xyz/webscr?cmd=_login</span>
+                            </div>
+                        </div>
+
+                        <!-- Browser Content Viewport -->
+                        <div class="browser-viewport" id="sandbox-viewport">
+                            <!-- Simulated Phishing Page Content -->
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Configuration & Clues Dashboard -->
+                    <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 class="card-title"><i class="fa-solid fa-gears"></i> Simulator Controller</h3>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                                <button class="btn-primary" id="sandbox-load-paypal" style="flex-grow: 1; justify-content: center;">
+                                    <i class="fa-brands fa-paypal"></i> Load PayPal Fake
+                                </button>
+                                <button class="btn-primary" id="sandbox-load-microsoft" style="flex-grow: 1; justify-content: center; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);">
+                                    <i class="fa-brands fa-microsoft"></i> Load Office 365 Fake
+                                </button>
+                            </div>
+                            
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; font-family: var(--font-digital);">Interactive Audit Mode</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">
+                                The virtual browser has loaded a simulated phishing website. Inspect the layout. Hover/Click the glowing <strong style="color: var(--color-danger)">Red Warning Icons</strong> in the browser workspace to reveal underlying visual indicators and hidden code anomalies.
+                            </p>
+
+                            <div style="background-color: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;" id="sandbox-click-feedback">
+                                <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--color-secondary); margin-bottom: 0.25rem; font-family: var(--font-digital);"><i class="fa-solid fa-circle-info"></i> Inspector Diagnostics</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);" id="sandbox-feedback-text">
+                                    Click a warning anchor in the simulator to parse metadata.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: SECURITY TRAINING -->
+            <section id="quiz-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Interactive Training Scenarios</h2>
+                        <p class="panel-desc">Evaluate threat awareness vectors. Spot suspicious senders, hyperlinks, and tone cues.</p>
+                    </div>
+                    <div class="panel-meta">TRAINING_SUITE_v3.0</div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                    
+                    <div class="quiz-card" id="quiz-card-container">
+                        <div style="text-align: center; padding: 2rem;">
+                            <h3 style="margin-bottom: 1rem; font-family: var(--font-digital);">Ready to run scenario check?</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                                You will review 5 mockup emails. Inspect sender details, domains, hyperlinks, and grammatical cues.
+                            </p>
+                            <button id="quiz-start-btn" class="btn-primary" style="margin: 0 auto;">
+                                <i class="fa-solid fa-play"></i> Start Scenario Suite
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="glass-card" style="margin-top:2rem;">
+                    <h3 class="card-title"><i class="fa-solid fa-trophy"></i> Sentinel Operations Leaderboard</h3>
+                    <div class="leaderboard-container">
+                        <div class="leaderboard-row">
+                            <div class="leaderboard-user-info">
+                                <span class="leaderboard-rank">1</span>
+                                <span class="leaderboard-username">Trinity_Core</span>
+                                <span class="leaderboard-badge">Level 9</span>
+                            </div>
+                            <span class="leaderboard-score">4,850 XP</span>
+                        </div>
+                        <div class="leaderboard-row">
+                            <div class="leaderboard-user-info">
+                                <span class="leaderboard-rank">2</span>
+                                <span class="leaderboard-username">Neo_Bypass</span>
+                                <span class="leaderboard-badge">Level 8</span>
+                            </div>
+                            <span class="leaderboard-score">4,200 XP</span>
+                        </div>
+                        <div class="leaderboard-row user-highlight">
+                            <div class="leaderboard-user-info">
+                                <span class="leaderboard-rank" id="leaderboard-user-rank">3</span>
+                                <span class="leaderboard-username">Agent_User (You)</span>
+                                <span class="leaderboard-badge" id="leaderboard-user-lvl">Level 1</span>
+                            </div>
+                            <span class="leaderboard-score" id="leaderboard-user-xp">0 XP</span>
+                        </div>
+                        <div class="leaderboard-row">
+                            <div class="leaderboard-user-info">
+                                <span class="leaderboard-rank">4</span>
+                                <span class="leaderboard-username">Smith_Spoof</span>
+                                <span class="leaderboard-badge">Level 1</span>
+                            </div>
+                            <span class="leaderboard-score">0 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL: THREAT MAP -->
+            <section id="map-panel" class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Global Threat Feed</h2>
+                        <p class="panel-desc">Active redirection attacks and malicious campaigns audited worldwide.</p>
+                    </div>
+                    <div class="panel-meta">THREAT_INTEL_MAP_v4.0</div>
+                </div>
+
+                <div class="threat-map-canvas-container">
+                    <canvas id="threatMap"></canvas>
+                    
+                    <!-- Real time scrolling overlay logs -->
+                    <div class="canvas-overlay-realtimelog" id="ticker-log-container">
+                        <div class="map-ticker-item">
+                            <span class="ticker-time">[04:33:00]</span>
+                            <span class="ticker-ip">185.228.168.10</span>
+                            <span class="ticker-action">INTELLIGENCE LOADED: Threat Command centers listening...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Catalog Database Area -->
+                <div class="glass-card">
+                    <h3 class="card-title"><i class="fa-solid fa-database"></i> Known Active Phishing Campaigns Directory</h3>
+                    
+                    <div class="threat-search-box">
+                        <input type="text" id="threat-search-input" class="search-input" placeholder="Search target brand (e.g. PayPal, Netflix)...">
+                    </div>
+
+                    <div style="overflow-x: auto; width: 100%;">
+                        <table class="threats-directory-table">
+                            <thead>
+                                <tr>
+                                    <th>Target Brand</th>
+                                    <th>Observed Phishing URL Pattern</th>
+                                    <th>Threat Index</th>
+                                    <th>Primary Vector</th>
+                                </tr>
+                            </thead>
+                            <tbody id="threats-table-body">
+                                <!-- JS Populates Threat Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Core App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
